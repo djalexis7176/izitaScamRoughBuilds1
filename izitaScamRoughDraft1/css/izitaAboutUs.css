@@ -1,0 +1,126 @@
+/* --- PAGE-SPECIFIC ABOUT US STYLES --- */
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-section h1 {
+    text-transform: uppercase;
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 0;
+}
+
+/* Pyramid Arch Layout */
+.wireframe-arc-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0; /* Gaps handled by row margins for pyramid effect */
+    margin-bottom: 100px;
+    position: relative;
+    width: 100%;
+}
+
+.arc-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Standardized Circles - Fixed Size to Prevent Warping */
+.arc-circle {
+    background-color: var(--primary-blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    /* Precise sizing to maintain perfect circles */
+    width: 180px;
+    height: 180px;
+    flex: 0 0 180px; 
+    aspect-ratio: 1 / 1;
+}
+
+.arc-circle span {
+    padding: 10px;
+}
+
+.arc-circle:hover {
+    transform: scale(1.05);
+}
+
+/* Placeholder Lines */
+.line-block {
+    flex: 0 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.line-block span {
+    display: block;
+    height: 2px;
+    background: #bbb;
+    width: 100%;
+}
+
+/* Pyramid Positioning */
+.row-top {
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.row-middle {
+    gap: 120px; /* Reduced gap to bring these circles closer in */
+    margin-bottom: 30px;
+}
+
+.row-bottom {
+    gap: 150px; /* Increased gap to push the bottom-tier circles out further */
+}
+
+.center-bottom {
+    flex: 0 1 450px;
+}
+
+/* Responsiveness */
+@media (max-width: 991px) {
+    .arc-row {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .row-middle, .row-bottom {
+        margin-top: 0;
+        gap: 30px;
+    }
+
+    .line-block {
+        flex: none;
+        width: 80%;
+    }
+    
+    .arc-circle {
+        width: 160px;
+        height: 160px;
+        flex: 0 0 160px;
+    }
+}
+
+@media (max-width: 767px) {
+    .arc-circle {
+        width: 140px;
+        height: 140px;
+        flex: 0 0 140px;
+    }
+}

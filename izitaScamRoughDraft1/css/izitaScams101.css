@@ -1,0 +1,132 @@
+/* --- PAGE-SPECIFIC SCAMS 101 STYLES --- */
+
+.summary-text { 
+    font-size: 1.3rem; 
+    max-width: 800px; 
+    margin-bottom: 2rem; 
+}
+
+/* Dashboard / Overview Grid */
+.scams-overview {
+    margin: 40px 0 60px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.overview-card {
+    background: var(--mood-light);
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 25px;
+    border: 1px solid var(--mood-orange);
+    transition: transform 0.3s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    background: var(--primary-blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.overview-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.link-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--mood-orange);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.link-btn:hover {
+    border-bottom-color: var(--mood-orange);
+}
+
+/* Scam Types List Styling */
+.scam-types-list {
+    background: var(--mood-light);
+    padding: 60px 20px;
+    border-radius: 30px;
+    margin-bottom: 60px;
+    border: 1px solid #eee;
+}
+
+.list-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.types-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.type-item {
+    display: flex;
+    gap: 20px;
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 15px;
+    border-radius: 20px;
+    border-left: 8px solid var(--primary-blue);
+    align-items: flex-start;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.type-dot {
+    width: 15px;
+    height: 15px;
+    background: var(--mood-orange);
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+}
+
+.type-content h4 {
+    margin: 0 0 8px;
+    color: var(--primary-blue);
+    font-size: 1.3rem;
+}
+
+.type-content p {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: #444;
+}
+
+.type-content a {
+    color: var(--mood-orange);
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+/* Responsive Overrides */
+@media (max-width: 767px) {
+    .overview-card { padding: 30px 20px; }
+    .type-item { padding: 20px; }
+    .hero-section h1 { font-size: 2.5rem; }
+}
+

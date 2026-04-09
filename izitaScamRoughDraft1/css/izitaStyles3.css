@@ -1,0 +1,266 @@
+/* --- VARIABLES --- */
+:root {
+    --primary-blue: #084b83;
+    --mood-teal: #138a8a;
+    --mood-orange: #e87722;
+    --mood-light: #f9f9f9;
+}
+
+/* --- BASE STYLES --- */
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+
+body { 
+    margin: 0; 
+    line-height: 1.6; 
+    color: #333; 
+    /* Applied globally to fix Scams 101 and other pages */
+    font-family: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Public Sans', Arial, sans-serif;
+    font-weight: 800;
+    margin: 1em 0 .25em;
+    color: var(--primary-blue);
+}
+
+h1 { font-size: 3.5rem; margin-bottom: .5em; }
+h2 { font-size: 2.5rem; }
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* --- HEADER & LOGO --- */
+header {
+    background-color: var(--primary-blue);
+    position: relative;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--mood-light);
+    padding: 10px 25px;       
+    border-radius: 50px;      
+    text-decoration: none;
+    border: 1px solid #ddd; 
+}
+
+.logo img { height: 40px; width: auto; }
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a { text-decoration: none; color: var(--mood-light); }
+header a:hover { color: var(--mood-orange); }
+
+/* --- DESKTOP NAVIGATION --- */
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 1.2em;
+    margin: 0;
+    padding: 0;
+}
+
+nav li { position: relative; }
+
+nav .btn {
+    background-color: var(--mood-orange);
+    color: #fff !important;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Submenus (Shared logic for Desktop and Mobile Reveal) */
+.sub-menu, .sub2-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid var(--mood-orange);
+    border-radius: 10px;
+    width: 220px;
+    padding: 10px 0;
+    list-style: none;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.sub-menu { top: 100%; left: 0; }
+.sub2-menu { left: 100%; top: 0; }
+
+.sub-menu a, .sub2-menu a {
+    color: var(--primary-blue) !important;
+    padding: 10px 20px;
+    display: block;
+    font-size: 0.95rem;
+}
+
+/* Reveal Trigger for Desktop */
+nav li:hover > .sub-menu, 
+.sub-menu li:hover > .sub2-menu {
+    display: flex;
+}
+
+/* --- GLOBAL FOOTER --- */
+footer {
+    background: #fff;
+    padding: 60px 0 120px; /* Space for the sticky button */
+    border-top: 1px solid #eee;
+    margin-top: auto;
+}
+
+footer .container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 80px;
+}
+
+.footer-description { flex: 0 1 400px; }
+.placeholder-lines span { display: block; height: 2px; background: #ccc; margin-bottom: 8px; width: 100%; }
+.placeholder-lines span:last-child { width: 70%; }
+
+.footer-actions { 
+    display: flex; 
+    align-items: center; 
+    gap: 40px; 
+    margin-right: auto;
+}
+
+.btn-report-orange {
+    background: var(--mood-orange);
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.contact-us-link {
+    color: #000;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* --- STICKY EMERGENCY BUTTON --- */
+.emergency-sticky {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--mood-orange);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    z-index: 2000;
+    border: 2px solid #fff;
+    font-size: 0.9rem;
+}
+
+/* --- MOBILE RESPONSIVE NAVIGATION --- */
+.navToggler { display: none; }
+.navTogglerMenu { display: none; cursor: pointer; }
+
+@media (max-width: 767px) {
+    header .container { padding: 15px 20px; }
+    .navTogglerMenu { display: block; }
+    .menuClose { display: none; }
+
+    nav {
+        display: none;
+        position: absolute;
+        width: 100%;
+        top: 100%;
+        left: 0;
+        background-color: var(--primary-blue);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        max-height: calc(100vh - 80px); 
+        overflow-y: auto;
+        z-index: 999;
+    }
+
+    .navToggler:checked ~ nav { display: block; }
+    .navToggler:checked ~ .navTogglerMenu .menuOpen { display: none; }
+    .navToggler:checked ~ .navTogglerMenu .menuClose { display: block; }
+
+    nav ul { flex-direction: column; gap: 0; align-items: stretch; }
+    nav li { 
+        width: 100%; 
+        border-bottom: 1px solid rgba(255,255,255,0.1); 
+        position: relative;
+    }
+    
+    nav li a { 
+        padding: 15px 25px; 
+        display: block; 
+        text-align: left; 
+        width: 100%;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    /* Mobile Reveal Logic */
+    .sub-menu, .sub2-menu {
+        position: static;
+        width: 100%;
+        display: block; 
+        max-height: 0;
+        overflow: hidden;
+        border: none;
+        background-color: #fff;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+        transition: max-height 0.4s ease-in-out;
+    }
+
+    nav li:hover > .sub-menu,
+    nav li:active > .sub-menu,
+    nav li:focus-within > .sub-menu,
+    .sub-menu li:hover > .sub2-menu,
+    .sub-menu li:active > .sub2-menu,
+    .sub-menu li:focus-within > .sub2-menu {
+        max-height: 600px; 
+    }
+
+    .sub-menu a { 
+        padding-left: 45px; 
+        color: var(--primary-blue) !important;
+        border-bottom: 1px solid #f0f0f0;
+    } 
+    .sub2-menu a { 
+        padding-left: 65px; 
+        background-color: #f9f9f9;
+        color: var(--primary-blue) !important;
+    }
+
+    /* Mobile Footer Adjustments */
+    footer .container { flex-direction: column; text-align: center; gap: 30px; }
+    .footer-actions { flex-direction: column; margin-right: 0; gap: 20px; }
+    .emergency-sticky { bottom: 15px; right: 15px; padding: 12px 20px; font-size: 0.8rem; }
+}
+

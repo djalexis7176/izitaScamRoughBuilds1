@@ -1,0 +1,228 @@
+/* --- PAGE-SPECIFIC GET INVOLVED STYLES --- */
+
+.summary-text {
+    font-size: 1.3rem; 
+    max-width: 800px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+/* Circular Hub Container - Made smaller and tighter */
+.circular-hub-section {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* Reduced from 1100px */
+    height: 800px; /* Reduced from 950px */
+    margin: 40px auto 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Center Form Styling - Wrapped in a Circle */
+.central-form-wrapper {
+    width: 460px; /* Adjusted to fit the form content comfortably in a circle */
+    height: 460px;
+    background: #fff; /* White background to define the circle */
+    padding: 70px 60px; /* Adjusted padding for better internal flow */
+    border-radius: 50%; /* Makes the form container a circle */
+    border: 1px solid #eee;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Subtle shadow for depth */
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.central-form-wrapper h2 {
+    font-size: 1.2rem; /* Scaled down further for elegance */
+    margin-bottom: 12px;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.involvement-form {
+    text-align: left;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center form groups and button */
+}
+
+.form-group {
+    margin-bottom: 8px; /* Tighter vertical spacing */
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.75rem; /* Smaller labels */
+    margin-bottom: 2px;
+    color: var(--primary-blue);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 6px 12px; /* Smaller boxes */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.8rem; /* Smaller text inside boxes */
+    background: #fcfcfc;
+}
+
+/* Refined Submit Button - Narrower to fit the circle's curve */
+.btn-large {
+    width: 60%; /* Significantly narrower to sit comfortably in the bottom arc */
+    background: var(--mood-orange);
+    color: #fff;
+    padding: 10px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 800;
+    font-family: 'Public Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    font-size: 0.8rem; /* Elegant small text */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(232, 119, 34, 0.2);
+}
+
+.btn-large:hover {
+    background: var(--primary-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(8, 75, 131, 0.2);
+}
+
+/* Hub Dots - Tighter 8-point Circle */
+.involvement-dot {
+    position: absolute;
+    width: 140px; /* Slightly smaller dots */
+    text-align: center;
+    z-index: 5; /* Lower than the form's z-index (10) */
+    transform: translate(-50%, -50%);
+}
+
+/* Bring the hovered dot and description in front of the form */
+.involvement-dot:hover {
+    z-index: 20; /* Higher than the form's z-index (10) */
+}
+
+.involvement-circle {
+    width: 100px; /* Reduced from 120px */
+    height: 100px;
+    background: var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    transition: transform 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.mood-icon {
+    width: 40px;
+    height: 40px;
+    filter: invert(99%) sepia(1%) saturate(543%) hue-rotate(307deg) brightness(115%) contrast(97%);
+}
+
+.involvement-dot:hover .involvement-circle {
+    transform: scale(1.1);
+    background: var(--mood-orange);
+}
+
+.involvement-dot h3 {
+    color: var(--primary-blue);
+    font-size: 0.95rem;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.involvement-dot p {
+    font-size: 0.75rem;
+    color: #666;
+    line-height: 1.2;
+}
+
+/* Tighter Coordinate System (Radius approx 38-40%) */
+/* Top Center */
+.dot-1 { top: 12%; left: 50%; } 
+/* Top Right */
+.dot-2 { top: 23%; left: 77%; } 
+/* Right */
+.dot-3 { top: 50%; left: 88%; } 
+/* Bottom Right */
+.dot-4 { top: 77%; left: 77%; } 
+/* Bottom */
+.dot-5 { top: 88%; left: 50%; } 
+/* Bottom Left */
+/* Middle horizontal 50 +/- radius. Radius is approx 38 */
+.dot-6 { top: 77%; left: 23%; } 
+/* Left */
+.dot-7 { top: 50%; left: 12%; } 
+/* Top Left */
+.dot-8 { top: 23%; left: 23%; } 
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 991px) {
+    .circular-hub-section {
+        height: auto;
+        display: block;
+        padding-top: 20px;
+    }
+
+    .central-form-wrapper {
+        width: 100%;
+        height: auto;
+        max-width: 500px;
+        margin: 40px auto;
+        position: static;
+        background: var(--mood-light);
+        padding: 30px;
+        border-radius: 25px; /* Back to rounded rectangle for better mobile use */
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .involvement-form {
+        align-items: stretch; /* Full width for mobile */
+    }
+
+    .btn-large {
+        width: 100%; /* Full width for easier mobile tapping */
+    }
+
+    .involvement-dot {
+        position: static;
+        width: 100%;
+        max-width: 400px;
+        margin: 15px auto;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 15px;
+        transform: none;
+    }
+
+    .involvement-circle {
+        margin: 0;
+        flex-shrink: 0;
+        width: 70px;
+        height: 70px;
+    }
+
+    .mood-icon { width: 35px; height: 35px; }
+    .involvement-dot p { display: none; }
+}
+
