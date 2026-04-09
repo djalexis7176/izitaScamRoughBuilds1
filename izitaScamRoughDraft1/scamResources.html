@@ -75,7 +75,8 @@
             
             <!-- COLUMN 1: EXPERTS -->
             <div class="drip-column">
-                <input type="checkbox" id="drip-experts" class="drip-toggle">
+                <!-- Using radios with the same name to auto-close others -->
+                <input type="radio" name="drip-group" id="drip-experts" class="drip-toggle">
                 <label for="drip-experts" class="major-dot">
                     <span>EXPERTS</span>
                 </label>
@@ -101,7 +102,7 @@
 
             <!-- COLUMN 2: AUTHORITIES -->
             <div class="drip-column">
-                <input type="checkbox" id="drip-authorities" class="drip-toggle">
+                <input type="radio" name="drip-group" id="drip-authorities" class="drip-toggle">
                 <label for="drip-authorities" class="major-dot">
                     <span>AUTHORITIES</span>
                 </label>
@@ -127,7 +128,7 @@
 
             <!-- COLUMN 3: FINANCIAL -->
             <div class="drip-column">
-                <input type="checkbox" id="drip-financial" class="drip-toggle">
+                <input type="radio" name="drip-group" id="drip-financial" class="drip-toggle">
                 <label for="drip-financial" class="major-dot">
                     <span>FINANCIAL ADVISORS</span>
                 </label>
@@ -149,7 +150,7 @@
 
             <!-- COLUMN 4: NEWS -->
             <div class="drip-column">
-                <input type="checkbox" id="drip-news" class="drip-toggle">
+                <input type="radio" name="drip-group" id="drip-news" class="drip-toggle">
                 <label for="drip-news" class="major-dot">
                     <span>NEWS REPORTS</span>
                 </label>
@@ -188,6 +189,23 @@
 
     <!-- Sticky Emergency Button -->
     <a href="scamHelp.html#report" class="emergency-sticky">EMERGENCY HELP!</a>
+
+    <!-- Script to allow deselecting a radio button on second click -->
+    <script>
+        document.querySelectorAll('.drip-toggle').forEach(radio => {
+            radio.addEventListener('click', (e) => {
+                // If it was already checked, uncheck it
+                if (radio.dataset.wasChecked === 'true') {
+                    radio.checked = false;
+                    radio.dataset.wasChecked = 'false';
+                } else {
+                    // Mark this one as checked and reset all others
+                    document.querySelectorAll('.drip-toggle').forEach(r => r.dataset.wasChecked = 'false');
+                    radio.dataset.wasChecked = 'true';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
 

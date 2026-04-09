@@ -4,155 +4,164 @@
     --mood-teal: #138a8a;
     --mood-orange: #e87722;
     --mood-light: #f9f9f9;
+    --card-grey: #d9d9d9;
 }
 
-/* --- BASE STYLES --- */
+/* --- BASE --- */
 * { box-sizing: border-box; }
-html { font-size: 16px; }
-
-body { 
-    margin: 0; 
-    line-height: 1.6; 
-    color: #333; 
-    /* Applied globally to fix Scams 101 and other pages */
-    font-family: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
-    font-size: 1.15rem;
-    letter-spacing: 0.01em;
+body {
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-h1, h2, h3, h4 {
-    font-family: 'Public Sans', Arial, sans-serif;
-    font-weight: 800;
-    margin: 1em 0 .25em;
-    color: var(--primary-blue);
-}
-
-h1 { font-size: 3.5rem; margin-bottom: .5em; }
-h2 { font-size: 2.5rem; }
-
 .container {
     max-width: 1200px;
     margin: auto;
     padding: 20px;
+    width: 100%;
 }
 
-/* --- HEADER & LOGO --- */
-header {
-    background-color: var(--primary-blue);
-    position: relative;
-    z-index: 1000;
+h1, h2, h3, h4 {
+    font-family: 'Public Sans', Arial, sans-serif;
+    font-weight: 800;
+    color: var(--primary-blue);
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background-color: var(--mood-light);
-    padding: 10px 25px;       
-    border-radius: 50px;      
-    text-decoration: none;
+/* --- HEADER & NAVIGATION --- */
+header { 
+    background-color: var(--primary-blue); 
+    position: relative; 
+    z-index: 1001; 
+}
+header .container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo { 
+    background: var(--mood-light); 
+    padding: 10px 20px; 
+    border-radius: 50px; 
+    display: flex; 
+    align-items: center; 
+    text-decoration: none; 
     border: 1px solid #ddd; 
 }
+.logo img { height: 40px; }
 
-.logo img { height: 40px; width: auto; }
+/* Desktop Navigation */
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    gap: 20px; 
+    align-items: center; 
+    padding: 0; 
+    margin: 0;
+}
 
-header .container {
+nav li { position: relative; }
+
+nav a { 
+    text-decoration: none; 
+    color: #fff; 
+    font-weight: bold; 
+    font-size: 0.95rem;
+    padding: 10px 5px;
+    display: block;
+}
+
+nav .btn { 
+    background: var(--mood-orange); 
+    padding: 8px 15px !important; 
+    border-radius: 10px; 
+}
+
+/* Submenu System (Fixes the "messed up" look) */
+.sub-menu, .sub2-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    min-width: 220px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-radius: 10px;
+    padding: 10px 0;
+    list-style: none;
+    z-index: 100;
+    border-top: 3px solid var(--mood-orange);
+}
+
+.sub2-menu {
+    left: 100%;
+    top: 0;
+    margin-left: 2px;
+}
+
+.sub-menu li, .sub2-menu li { width: 100%; }
+
+.sub-menu a, .sub2-menu a {
+    color: var(--primary-blue);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+.sub-menu a:hover, .sub2-menu a:hover {
+    background-color: var(--mood-light);
+}
+
+/* Reveal logic */
+nav li:hover > .sub-menu { display: block; }
+.sub-menu li:hover > .sub2-menu { display: block; }
+
+/* Mobile Toggler */
+.navToggler { display: none; }
+.navTogglerMenu { display: none; cursor: pointer; }
+
+/* --- STICKY GLOBAL FOOTER --- */
+footer {
+    background: #fff;
+    padding: 20px 0; 
+    border-top: 2px solid var(--primary-blue);
+    margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+}
+
+footer .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-header a { text-decoration: none; color: var(--mood-light); }
-header a:hover { color: var(--mood-orange); }
-
-/* --- DESKTOP NAVIGATION --- */
-nav ul {
-    display: flex;
-    list-style: none;
-    align-items: center;
-    gap: 1.2em;
-    margin: 0;
-    padding: 0;
-}
-
-nav li { position: relative; }
-
-nav .btn {
-    background-color: var(--mood-orange);
-    color: #fff !important;
-    padding: 8px 15px;
-    border-radius: 10px;
-    font-weight: bold;
-}
-
-/* Submenus (Shared logic for Desktop and Mobile Reveal) */
-.sub-menu, .sub2-menu {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    background-color: #fff;
-    border: 1px solid var(--mood-orange);
-    border-radius: 10px;
-    width: 220px;
-    padding: 10px 0;
-    list-style: none;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-    z-index: 100;
-}
-
-.sub-menu { top: 100%; left: 0; }
-.sub2-menu { left: 100%; top: 0; }
-
-.sub-menu a, .sub2-menu a {
-    color: var(--primary-blue) !important;
-    padding: 10px 20px;
-    display: block;
-    font-size: 0.95rem;
-}
-
-/* Reveal Trigger for Desktop */
-nav li:hover > .sub-menu, 
-.sub-menu li:hover > .sub2-menu {
-    display: flex;
-}
-
-/* --- GLOBAL FOOTER --- */
-footer {
-    background: #fff;
-    padding: 60px 0 120px; /* Space for the sticky button */
-    border-top: 1px solid #eee;
-    margin-top: auto;
-}
-
-footer .container {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 80px;
-}
-
 .footer-description { flex: 0 1 400px; }
-.placeholder-lines span { display: block; height: 2px; background: #ccc; margin-bottom: 8px; width: 100%; }
-.placeholder-lines span:last-child { width: 70%; }
+.footer-description .placeholder-lines span { display: block; height: 2px; background: #ccc; margin-bottom: 5px; width: 100%; }
+.footer-description .placeholder-lines span:last-child { width: 70%; }
 
 .footer-actions { 
     display: flex; 
     align-items: center; 
     gap: 40px; 
-    margin-right: auto;
 }
 
 .btn-report-orange {
     background: var(--mood-orange);
     color: #fff;
-    padding: 12px 30px;
+    padding: 10px 25px;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-family: 'Public Sans', sans-serif;
+    font-size: 0.85rem;
     white-space: nowrap;
 }
 
@@ -160,14 +169,15 @@ footer .container {
     color: #000;
     text-decoration: none;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-family: 'Public Sans', sans-serif;
+    font-size: 0.85rem;
     white-space: nowrap;
 }
 
-/* --- STICKY EMERGENCY BUTTON --- */
+/* --- STICKY BUTTON --- */
 .emergency-sticky {
     position: fixed;
-    bottom: 30px;
+    bottom: 85px; 
     right: 30px;
     background: var(--mood-orange);
     color: #fff;
@@ -175,92 +185,34 @@ footer .container {
     border-radius: 50px;
     text-decoration: none;
     font-weight: 800;
+    font-family: 'Public Sans', sans-serif;
     box-shadow: 0 4px 20px rgba(0,0,0,0.25);
     z-index: 2000;
     border: 2px solid #fff;
     font-size: 0.9rem;
 }
 
-/* --- MOBILE RESPONSIVE NAVIGATION --- */
-.navToggler { display: none; }
-.navTogglerMenu { display: none; cursor: pointer; }
-
-@media (max-width: 767px) {
-    header .container { padding: 15px 20px; }
+/* --- MOBILE --- */
+@media (max-width: 991px) {
     .navTogglerMenu { display: block; }
-    .menuClose { display: none; }
-
     nav {
         display: none;
         position: absolute;
-        width: 100%;
         top: 100%;
         left: 0;
+        width: 100%;
         background-color: var(--primary-blue);
-        border-top: 1px solid rgba(255,255,255,0.1);
-        max-height: calc(100vh - 80px); 
-        overflow-y: auto;
-        z-index: 999;
+        padding: 20px;
     }
-
     .navToggler:checked ~ nav { display: block; }
-    .navToggler:checked ~ .navTogglerMenu .menuOpen { display: none; }
-    .navToggler:checked ~ .navTogglerMenu .menuClose { display: block; }
+    nav ul { flex-direction: column; gap: 10px; align-items: stretch; }
+    .sub-menu, .sub2-menu { position: static; display: none; background: rgba(255,255,255,0.1); border: none; box-shadow: none; }
+    .sub-menu a { color: #fff; }
+    nav li:hover > .sub-menu { display: block; }
 
-    nav ul { flex-direction: column; gap: 0; align-items: stretch; }
-    nav li { 
-        width: 100%; 
-        border-bottom: 1px solid rgba(255,255,255,0.1); 
-        position: relative;
-    }
-    
-    nav li a { 
-        padding: 15px 25px; 
-        display: block; 
-        text-align: left; 
-        width: 100%;
-        color: #fff;
-        text-decoration: none;
-    }
-
-    /* Mobile Reveal Logic */
-    .sub-menu, .sub2-menu {
-        position: static;
-        width: 100%;
-        display: block; 
-        max-height: 0;
-        overflow: hidden;
-        border: none;
-        background-color: #fff;
-        box-shadow: none;
-        padding: 0;
-        border-radius: 0;
-        transition: max-height 0.4s ease-in-out;
-    }
-
-    nav li:hover > .sub-menu,
-    nav li:active > .sub-menu,
-    nav li:focus-within > .sub-menu,
-    .sub-menu li:hover > .sub2-menu,
-    .sub-menu li:active > .sub2-menu,
-    .sub-menu li:focus-within > .sub2-menu {
-        max-height: 600px; 
-    }
-
-    .sub-menu a { 
-        padding-left: 45px; 
-        color: var(--primary-blue) !important;
-        border-bottom: 1px solid #f0f0f0;
-    } 
-    .sub2-menu a { 
-        padding-left: 65px; 
-        background-color: #f9f9f9;
-        color: var(--primary-blue) !important;
-    }
-
-    /* Mobile Footer Adjustments */
-    footer .container { flex-direction: column; text-align: center; gap: 30px; }
-    .footer-actions { flex-direction: column; margin-right: 0; gap: 20px; }
-    .emergency-sticky { bottom: 15px; right: 15px; padding: 12px 20px; font-size: 0.8rem; }
+    footer { position: static; padding: 40px 0; }
+    footer .container { flex-direction: column; text-align: center; gap: 20px; }
+    .footer-actions { flex-direction: column; }
+    .emergency-sticky { bottom: 20px; right: 20px; padding: 12px 20px; font-size: 0.8rem; }
 }
 

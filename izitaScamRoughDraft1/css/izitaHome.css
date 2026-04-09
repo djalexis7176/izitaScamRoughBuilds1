@@ -1,201 +1,208 @@
-/* --- HOME PAGE SPECIFIC LAYOUT --- */
+/* --- HOME PAGE SPECIFIC CONTENT LAYOUT --- */
 
-/* Hero Container - Rounded Grey Box */
+/* Hero Container */
 .home-hero {
     background-color: var(--card-grey);
-    border-radius: 30px;
-    padding: 60px 40px;
+    border-radius: 45px;
+    padding: 80px 40px;
     margin-top: 40px;
     margin-bottom: 60px;
     text-align: center;
-    position: relative;
 }
 
 .hero-placeholder-lines {
-    max-width: 600px;
-    margin: 0 auto 40px;
+    max-width: 800px;
+    margin: 0 auto 50px;
 }
 
 .hero-placeholder-lines span {
     display: block;
     height: 3px;
     background: #bbb;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
     width: 100%;
 }
 
-.hero-placeholder-lines span:nth-child(even) { width: 90%; margin-left: 5%; }
-
 .hero-buttons {
     display: flex;
-    justify-content: space-between;
-    padding: 0 40px;
+    justify-content: center;
+    gap: 100px;
 }
 
 .hero-pill {
     background-color: var(--primary-blue);
     color: #fff;
-    padding: 12px 30px;
+    padding: 15px 50px;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: 0.9rem;
-    min-width: 180px;
+    font-size: 1.1rem;
+    min-width: 250px;
     transition: background-color 0.2s, transform 0.2s;
+    font-family: 'Public Sans', sans-serif;
+    display: inline-block;
 }
 
 .hero-pill:hover {
     background-color: var(--mood-orange);
-    transform: scale(1.05);
 }
 
-/* Grid Layout */
-.scam-grid-container {
+/* STICKY LAYOUT: 3 Columns */
+.scam-sticky-layout {
+    display: grid;
+    grid-template-columns: 1fr 180px 1fr; /* Fixed width for center arrow col */
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    position: relative;
+}
+
+/* Side Columns */
+.cards-column {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    margin-bottom: 80px;
+    gap: 60px;
 }
 
-.scam-row {
+/* Center Column with Sticky Arrow */
+.center-arrow-column {
+    position: relative;
+}
+
+.sticky-arrow-wrapper {
+    position: sticky;
+    top: 50vh; /* Keeps arrow in vertical center of viewport */
+    transform: translateY(-50%);
     display: flex;
     justify-content: center;
-    gap: 60px;
-    width: 100%;
-    position: relative;
-    align-items: stretch; /* Keeps tiles in the same row the same height */
+    z-index: 10;
+}
+
+.sticky-down-arrow {
+    width: 120px;
+    height: auto;
+    opacity: 0.2;
 }
 
 /* Tile Design */
 .scam-tile {
-    flex: 0 1 450px;
     background-color: var(--card-grey);
-    border-radius: 40px;
-    padding: 40px;
-    min-height: 320px;
+    border-radius: 45px;
+    padding: 40px 30px;
+    min-height: 340px;
     display: flex;
     flex-direction: column;
-    position: relative;
-    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    overflow: hidden;
 }
 
-.scam-tile:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-}
-
-.scam-tile h3 {
-    text-align: center;
-    color: var(--primary-blue);
-    font-size: 1.8rem;
-    margin-top: 0;
-    margin-bottom: 20px;
-    text-transform: lowercase;
-}
-
-/* Link Wrapper for Tile Content */
 .tile-content-link {
     text-decoration: none;
     color: inherit; 
     display: flex;
     flex-direction: column;
     height: 100%;
+    align-items: center;
 }
 
-.tile-lines ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.scam-tile h3 {
+    text-align: center;
+    color: var(--primary-blue);
+    font-size: 2.2rem;
+    margin: 15px 0;
+    text-transform: lowercase;
 }
 
-.tile-lines ul li {
-    display: block;
-    height: auto;
-    background: none;
-    color: #444; 
-    margin-bottom: 15px;
-    cursor: pointer;
-    line-height: 1.5;
+.tile-lines {
+    width: 80%;
+    margin-bottom: 10px;
 }
 
-.tile-lines ul li strong {
-    font-size: 1.2rem;   
-    font-weight: 800;    
-    color: var(--primary-blue); 
-    display: block; /* Puts description on a new line */
-    margin-bottom: 4px;
-}
-
-/* Individual Hover Reveal Logic */
-.tile-lines ul li .detailsOnHover {
-    display: block; 
-    margin-top: 5px;
-    color: #666;   
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
-    transition: all 0.4s ease-in-out; 
-    background: none; /* Ensure no background color inherits from placeholders */
-}
-
-/* Reveal triggered by individual LI hover */
-.tile-lines ul li:hover .detailsOnHover {
-    opacity: 1;
-    max-height: 300px; 
-    margin-top: 8px;
-    padding-bottom: 5px;
-}
-
-/* Placeholder lines for empty tiles (Targeting only top-level spans) */
-.tile-lines > span {
+.tile-lines span {
     display: block;
     height: 2px;
     background: #bbb;
-    margin-bottom: 10px;
-    width: 80%;
+    margin-bottom: 8px;
+    width: 100%;
 }
 
-/* The Link Dot Anchor */
 .tile-dot {
-    width: 60px;
-    height: 60px;
+    width: 65px;
+    height: 65px;
     background-color: var(--primary-blue);
     border-radius: 50%;
-    position: absolute;
-    bottom: 30px;
-    right: 30px;
-    transition: background-color 0.2s, transform 0.2s;
-    display: block;
-    z-index: 10;
+    margin-top: auto;
+    align-self: flex-end;
+    transition: 0.3s ease;
 }
 
-.tile-dot:hover {
+/* REVEAL INFO */
+.tile-reveal-info {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: 0.4s ease;
+    text-align: center;
+}
+
+.tile-reveal-info li {
+    padding: 6px 0;
+    font-weight: 700;
+    color: #555;
+    font-size: 1.15rem;
+}
+
+/* HOVER STATES */
+.scam-tile:hover {
+    background-color: #efefef;
+    border-color: var(--primary-blue);
+    transform: translateY(-5px);
+}
+
+.scam-tile:hover .tile-reveal-info {
+    max-height: 250px;
+    opacity: 1;
+}
+
+.scam-tile:hover .tile-dot {
     background-color: var(--mood-orange);
-    transform: scale(1.1);
 }
 
-/* Down Arrow Logic */
-.arrow-divider {
-    width: 80px;
-    height: auto;
-    display: flex;
-    justify-content: center;
-    margin: 20px 0;
-}
-
-.down-arrow-svg {
-    width: 60px;
-    height: 60px;
-    fill: var(--card-grey);
-}
-
-/* Mobile Responsiveness */
+/* MOBILE */
 @media (max-width: 991px) {
-    .scam-row { flex-direction: column; align-items: center; gap: 30px; }
-    .hero-buttons { flex-direction: column; gap: 20px; align-items: center; }
-    .scam-tile { width: 100%; max-width: 500px; min-height: auto; }
-    .pills-container { gap: 40px; } /* For Scam Help if applicable */
+    .home-hero {
+        padding: 40px 20px;
+        border-radius: 30px;
+    }
+
+    .hero-buttons {
+        gap: 15px;
+        flex-wrap: wrap; /* Fallback for very narrow screens */
+    }
+
+    .hero-pill {
+        min-width: 0; /* Remove fixed minimum */
+        width: 45%;   /* Allow side-by-side */
+        flex-grow: 1; /* Equal stretching */
+        padding: 12px 10px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .scam-sticky-layout { grid-template-columns: 1fr; gap: 40px; }
+    .center-arrow-column { display: none; }
+    .tile-reveal-info { max-height: 500px; opacity: 1; }
+}
+
+@media (max-width: 480px) {
+    .hero-pill {
+        width: 100%; /* Stack on very small phones if they still don't fit */
+        font-size: 0.9rem;
+    }
 }
 

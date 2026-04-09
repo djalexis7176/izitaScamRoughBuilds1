@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Izita Scam Help</title>
-    <!-- CSS Links -->
     <link rel="stylesheet" href="css/izitaStyles3.css">
     <link rel="stylesheet" href="css/izitaHome.css">
-    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Public+Sans:wght@800&display=swap" rel="stylesheet">
     <link rel="icon" href="izitaImages/favicon.ico">
 </head>
@@ -18,9 +16,7 @@
             <a href="izitaIndex2.html" class="logo">
                 <img src="izitaImages/logo.png" alt="Izita Logo" onerror="this.src='https://via.placeholder.com/150x50?text=Izita+Logo'"> 
             </a>
-
             <input type="checkbox" class="navToggler" id="navToggler">
-
             <nav>
                 <ul>
                     <li><a href="izitaIndex2.html">Home</a></li>
@@ -55,7 +51,6 @@
                     <li><a href="scamAboutUs.html">About Us</a></li>
                 </ul>
             </nav>
-            
             <label for="navToggler" class="navTogglerMenu">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </label>
@@ -63,7 +58,6 @@
     </header>
 
     <main class="container">
-        <!-- Hero Header Box -->
         <section class="home-hero">
             <div class="hero-placeholder-lines">
                 <span></span><span></span><span></span><span></span><span></span>
@@ -74,92 +68,83 @@
             </div>
         </section>
 
-        <!-- Grid of Tiles -->
-        <div class="scam-grid-container">
-            <!-- Row 1 -->
-            <div class="scam-row">
-                <!-- Tile 1: E-mail Scams -->
+        <div class="scam-sticky-layout">
+            <!-- LEFT COLUMN -->
+            <div class="cards-column">
                 <div class="scam-tile">
                     <a href="email-scams.html" class="tile-content-link">
+                        <div class="tile-lines"><span></span><span></span><span></span></div>
                         <h3>e-mail scams</h3>
-                        <div class="tile-lines">
-                            <ul>
-                                <li><strong>Tech Support Scams:</strong> Emails or browser pop-ups claim your computer has a virus. <span class="detailsOnHover">They ask to connect remotely, installing malware or demanding payment for unnecessary services.</span></li>
-                                <li><strong>Grandparent Scam:</strong> Scammers email pretending to be a grandchild <span class="detailsOnHover">in urgent trouble (jail, accident) requiring immediate, confidential bank transfers.</span></li>
-                                <li><strong>Government Impersonation:</strong> Emails pretending to be from Social Security, Medicare,<span class="detailsOnHover"> or the IRS alleging fraud, unpaid taxes, or that benefits are frozen.</span></li>
-                                <li><strong>Romance/Sweetheart Scams:</strong> Scammers build fake relationships<span class="detailsOnHover"> on social media or email to gain trust, eventually asking for money for emergency travel.</span></li>
-                                <li><strong>Sweepstakes/Lottery Scam:</strong> An email notifies of a huge prize win<span class="detailsOnHover"> but demands payment for "taxes" or "processing fees" before releasing the money.</span></li>
-                                <li><strong>Phishing and Security Alerts:</strong> Fake bank, Amazon, or Netflix emails <span class="detailsOnHover">stating "account suspended" or "unauthorized access," leading to fake websites.</span></li>
-                            </ul>
-                        </div>
+                        <ul class="tile-reveal-info">
+                            <li>Phishing Alerts</li>
+                            <li>Tech Support Spoofs</li>
+                            <li>Package Scams</li>
+                            <li>Bank Impersonations</li>
+                        </ul>
+                        <div class="tile-dot"></div>
                     </a>
-                    <!-- Dot remains as a secondary link anchor -->
-                    <a href="email-scams.html" class="tile-dot"></a>
                 </div>
-
-                <!-- Tile 2: Phone Scams -->
-                <div class="scam-tile">
-                    <a href="phone-scams.html" class="tile-content-link">
-                        <h3>phone scams</h3>
-                        <div class="tile-lines">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </a>
-                    <a href="phone-scams.html" class="tile-dot"></a>
-                </div>
-            </div>
-
-            <!-- Arrow -->
-            <div class="arrow-divider">
-                <svg class="down-arrow-svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-            </div>
-
-            <!-- Row 2 -->
-            <div class="scam-row">
                 <div class="scam-tile">
                     <a href="computer-scams.html" class="tile-content-link">
-                        <h3>computer scams</h3>
                         <div class="tile-lines"><span></span><span></span><span></span></div>
+                        <h3>computer scams</h3>
+                        <ul class="tile-reveal-info">
+                            <li>Malware Alerts</li>
+                            <li>Fake Antivirus</li>
+                            <li>Remote Access Fraud</li>
+                        </ul>
+                        <div class="tile-dot"></div>
                     </a>
-                    <a href="computer-scams.html" class="tile-dot"></a>
+                </div>
+                <!-- Placeholder row -->
+                <div class="scam-tile"><div class="tile-lines"><span></span><span></span><span></span></div><div class="tile-dot"></div></div>
+                <div class="scam-tile"><div class="tile-lines"><span></span><span></span><span></span></div><div class="tile-dot"></div></div>
+            </div>
+
+            <!-- CENTER STICKY ARROW -->
+            <div class="center-arrow-column">
+                <div class="sticky-arrow-wrapper">
+                    <img src="izitaIcons/arrow up or down.svg" alt="Arrow" class="sticky-down-arrow">
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="cards-column">
+                <div class="scam-tile">
+                    <a href="phone-scams.html" class="tile-content-link">
+                        <div class="tile-lines"><span></span><span></span><span></span></div>
+                        <h3>phone scams</h3>
+                        <ul class="tile-reveal-info">
+                            <li>Robocalls</li>
+                            <li>SMS Smishing</li>
+                            <li>IRS Imposters</li>
+                        </ul>
+                        <div class="tile-dot"></div>
+                    </a>
                 </div>
                 <div class="scam-tile">
                     <a href="family-scams.html" class="tile-content-link">
-                        <h3>family scams</h3>
                         <div class="tile-lines"><span></span><span></span><span></span></div>
+                        <h3>family scams</h3>
+                        <ul class="tile-reveal-info">
+                            <li>Grandparent Scams</li>
+                            <li>Emergency Bail</li>
+                            <li>Social Engineering</li>
+                        </ul>
+                        <div class="tile-dot"></div>
                     </a>
-                    <a href="family-scams.html" class="tile-dot"></a>
                 </div>
-            </div>
-
-            <!-- Arrow -->
-            <div class="arrow-divider">
-                <svg class="down-arrow-svg" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-            </div>
-
-            <!-- Row 3 -->
-            <div class="scam-row">
-                <div class="scam-tile">
-                    <div class="tile-lines"><span></span><span></span><span></span></div>
-                    <div class="tile-dot"></div>
-                </div>
-                <div class="scam-tile">
-                    <div class="tile-lines"><span></span><span></span><span></span></div>
-                    <div class="tile-dot"></div>
-                </div>
+                <!-- Placeholder row -->
+                <div class="scam-tile"><div class="tile-lines"><span></span><span></span><span></span></div><div class="tile-dot"></div></div>
+                <div class="scam-tile"><div class="tile-lines"><span></span><span></span><span></span></div><div class="tile-dot"></div></div>
             </div>
         </div>
     </main>
 
-    <!-- Refined Footer -->
     <footer>
         <div class="container">
             <div class="footer-description">
-                <div class="placeholder-lines">
-                    <span></span><span></span><span></span>
-                </div>
+                <div class="placeholder-lines"><span></span><span></span><span></span></div>
             </div>
             <div class="footer-actions">
                 <a href="scamHelp.html#report" class="btn-report-orange">REPORT A SCAM NOW</a>
@@ -168,9 +153,7 @@
         </div>
     </footer>
 
-    <!-- Sticky Emergency Button -->
     <a href="scamHelp.html#report" class="emergency-sticky">EMERGENCY HELP!</a>
-
 </body>
 </html>
 
